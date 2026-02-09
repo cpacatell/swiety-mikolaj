@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-button (click)="router.navigate(['/home'])">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Szczegóły wizyty</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="deleteVisit()" color="danger">
+        <ion-icon slot="icon-only" name="trash"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="visit">
+  <div class="image-container">
+    <img [src]="visit.imagePath" alt="Zdjęcie miejsca" class="detail-image" />
+  </div>
+
+  <ion-list>
+    <ion-item>
+      <ion-label>
+        <h2>Nazwa</h2>
+        <p>{{ visit.name }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>
+        <h2>Opis</h2>
+        <p>{{ visit.description }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon slot="start" name="calendar"></ion-icon>
+      <ion-label>
+        <h2>Data i godzina</h2>
+        <p>{{ formatDate(visit.date) }}</p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item button (click)="openMap()">
+      <ion-icon slot="start" name="location"></ion-icon>
+      <ion-label>
+        <h2>Lokalizacja</h2>
+        <p>{{ formatCoordinates(visit.latitude, visit.longitude) }}</p>
+        <p>Kliknij, aby otworzyć w mapach</p>
+      </ion-label>
+      <ion-icon slot="end" name="open"></ion-icon>
+    </ion-item>
+  </ion-list>
+</ion-content>

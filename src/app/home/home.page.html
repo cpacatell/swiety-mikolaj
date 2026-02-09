@@ -1,20 +1,42 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+<ion-header>
+  <ion-toolbar color="danger">
     <ion-title>
-      Blank
+      <ion-icon name="snow" class="ion-margin-end"></ion-icon>
+      Tracker Mikołaja
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="addVisit()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-list *ngIf="visits.length > 0">
+    <ion-item *ngFor="let visit of visits" (click)="viewVisit(visit)">
+      <ion-thumbnail slot="start">
+        <img [src]="visit.imagePath" alt="Zdjęcie dostawy" />
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ visit.name }}</h2>
+        <p>{{ visit.description }}</p>
+        <p>
+          <ion-icon name="calendar" class="ion-align-self-start"></ion-icon>
+          {{ formatDate(visit.date) }}
+        </p>
+      </ion-label>
+      <ion-icon slot="end" name="chevron-forward"></ion-icon>
+    </ion-item>
+  </ion-list>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div *ngIf="visits.length === 0" class="empty-state">
+    <ion-icon name="home-outline" class="empty-icon"></ion-icon>
+    <h2>Brak odwiedzonych domów</h2>
+    <p>Dodaj pierwsze miejsce dostawy prezentów!</p>
+    <ion-button expand="block" (click)="addVisit()" color="danger">
+      <ion-icon slot="start" name="camera"></ion-icon>
+      Dodaj pierwsze miejsce
+    </ion-button>
   </div>
 </ion-content>

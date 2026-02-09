@@ -1,9 +1,20 @@
-import type { CapacitorConfig } from '@capacitor/cli';
+import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'swiety-mikolaj',
-  webDir: 'www'
+  appId: 'com.santa.tracker',
+  appName: 'Santa Tracker',
+  webDir: 'www',
+  server: {
+    androidScheme: 'https'
+  },
+  plugins: {
+    Camera: {
+      allowEditing: false
+    },
+    Geolocation: {
+      enableHighAccuracy: true
+    }
+  }
 };
 
 export default config;

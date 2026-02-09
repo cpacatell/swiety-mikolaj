@@ -1,0 +1,66 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Dodaj wizytę</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="saveVisit()" [disabled]="visitForm.invalid || !capturedImage">
+        <ion-icon slot="icon-only" name="save"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="visitForm" (ngSubmit)="saveVisit()">
+    <div class="image-container">
+      <div class="image-placeholder" *ngIf="!imagePreview" (click)="takePhoto()">
+        <ion-icon name="camera" class="camera-icon"></ion-icon>
+        <p>Kliknij, aby zrobić zdjęcie</p>
+      </div>
+      <img *ngIf="imagePreview" [src]="imagePreview" alt="Podgląd zdjęcia" (click)="takePhoto()" class="captured-image" />
+    </div>
+
+    <ion-list>
+      <ion-item>
+        <ion-label position="floating">Nazwa*</ion-label>
+        <ion-input formControlName="name" type="text" placeholder="np. Dom Kasi"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Opis*</ion-label>
+        <ion-textarea formControlName="description" rows="3" placeholder="np. Prezent: lalka, ul. Śnieżna 5"></ion-textarea>
+      </ion-item>
+
+      <ion-item *ngIf="location">
+        <ion-icon slot="start" name="location"></ion-icon>
+        <ion-label>
+          <h3>Lokalizacja zapisana</h3>
+          <p>Szerokość: {{location.latitude | number:'1.4-4'}}, Długość: {{location.longitude | number:'1.4-4'}}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="!location && capturedImage">
+        <ion-icon slot="start" name="warning" color="warning"></ion-icon>
+        <ion-label color="warning">
+          <h3>Brak lokalizacji</h3>
+          <p>Czekam na GPS...</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div class="ion-padding">
+      <ion-button expand="block" (click)="takePhoto()" color="secondary">
+        <ion-icon slot="start" name="camera"></ion-icon>
+        Zrób zdjęcie
+      </ion-button>
+
+      <ion-button expand="block" type="submit" [disabled]="visitForm.invalid || !capturedImage || !location" color="danger" class="ion-margin-top">
+        <ion-icon slot="start" name="save"></ion-icon>
+        Zapisz wizytę
+      </ion-button>
+    </div>
+  </form>
+</ion-content>
